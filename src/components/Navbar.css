@@ -1,0 +1,148 @@
+
+:root{
+ 
+  --nav-padding-vertical: clamp(10px, 1.6vw, 22px);
+  --nav-padding-horizontal: clamp(12px, 3vw, 70px);
+  --logo-size: clamp(20px, 2.2vw, 32px);
+  --logo-font: clamp(16px, 1.6vw, 22px);
+  --icon-size: clamp(18px, 1.8vw, 24px);
+  --menu-gap: clamp(12px, 4.2vw, 70px);
+}
+
+.navbar {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--nav-padding-vertical) var(--nav-padding-horizontal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  position: relative;
+  background: transparent; 
+}
+
+.nav-menu-wrapper{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; 
+  width: min(80%, 900px); 
+}
+
+.nav-menu{
+  display:flex;
+  gap: var(--menu-gap);
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto; 
+}
+
+.nav-menu li{
+  font-family: 'Patrick Hand', cursive;
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: #dddddd;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, transform .15s ease;
+}
+
+
+
+.nav-menu li img,
+.nav-menu li i {
+  width: 8px !important;
+  height: 8px !important;
+  font-size: 8px !important;
+  object-fit: contain;
+} 
+
+
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  z-index: 3; 
+}
+.logo img{ width: var(--logo-size); height: auto; display:block; }
+.logo span{ color: white; font-weight:600; font-family: "Poppins", sans-serif; font-size: var(--logo-font); line-height:1; }
+
+
+.nav-icons{ display:flex; align-items:center; gap: 32px; z-index:3; }
+
+.nav-icons > :nth-last-child(-n+3){
+  margin-left: 12px;
+  margin-right: 0;
+}
+
+.icon-img{
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  filter: brightness(100%);
+  cursor: pointer;
+  transition: filter .15s ease, transform .12s ease;
+}
+
+.nav-icons i{ font-size: calc(var(--icon-size) * 1); color: white; }
+
+.menu-icon{ display:none; font-size: 26px; color: white; cursor:pointer; background:none; border:none; position:relative; width:36px; height:24px; }
+
+.menu-icon span{ display:block; height:2px; background: white; margin: 4px 0; transition: all .15s ease; }
+.menu-icon span:nth-child(1){ width: 100%; }
+.menu-icon span:nth-child(2){ width: 0; height:0; opacity:0; pointer-events:none; }
+.menu-icon span:nth-child(3){ width: 62%; }
+
+.menu-icon.two-line span:nth-child(2){ width: 62%; }
+
+
+.nav-menu li:focus, .icon-img:focus, .menu-icon:focus{ outline: 3px solid rgba(144,238,144,0.12); outline-offset: 4px; }
+
+
+@media (max-width: 359px){
+  :root{ --menu-gap: 10px; }
+  .nav-menu-wrapper{ width: 95%; }
+}
+
+@media (min-width: 360px) and (max-width: 424px){
+  :root{ --menu-gap: 12px; }
+  .nav-menu-wrapper{ width: 92%; }
+}
+
+
+@media (max-width: 767px){
+  .nav-menu-wrapper{ display:none; }
+  .menu-icon{ display:block; z-index:4; }
+  
+  :root{ --logo-size: 24px; --logo-font: 18px; --icon-size: 20px; }
+  .navbar{ padding: clamp(8px,2.2vw,14px) var(--nav-padding-horizontal); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px){
+  :root{ --menu-gap: clamp(18px, 3.5vw, 36px); --logo-size: 30px; --logo-font: 19px; --icon-size:22px; }
+  .nav-menu-wrapper{ width: min(88%, 780px); left: 50%; transform: translateX(-50%); top: 50%; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px){
+  :root{ --menu-gap: clamp(28px, 4vw, 56px); --logo-size: 32px; --logo-font: 21px; --icon-size:24px; }
+  .nav-menu-wrapper{ width: min(80%, 1000px); }
+}
+
+
+@media (min-width: 1280px){
+  :root{ --menu-gap: 70px; --logo-size: 32px; --logo-font: 22px; --icon-size:24px; }
+  .navbar{ padding: var(--nav-padding-vertical) var(--nav-padding-horizontal); }
+  .nav-menu-wrapper{ width: min(70%, 1100px); }
+}
+
+.nav-left { margin-right: auto; }z
+.nav-right { margin-left: auto; }
+
+
+.mobile-menu { display:none; }
+.mobile-menu.open { display:block; position:absolute; top:100%; right:0; left:0; background:var(--nav-bg, rgba(0,0,0,0.95)); z-index:9; padding:12px 16px; }

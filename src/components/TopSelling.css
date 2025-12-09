@@ -1,0 +1,153 @@
+.top-selling-wrap {
+  padding: 40px 20px 80px;
+  max-width: 1150px;
+  margin: 0 auto;
+  color: #e6f4ea;
+  font-family: "Inter", sans-serif;
+}
+
+.ts-heading {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  position: relative;
+  color: #ffffff;
+}
+
+.ts-heading-deco {
+  position: absolute;
+  left: calc(50% - 170px);
+  top: 4px;
+  width: 48px;
+  height: 28px;
+  border: 4px solid #c9b16e;
+  border-bottom-left-radius: 8px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+.ts-card {
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.14));
+  border-radius: 26px;
+  padding: 32px 24px 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ts-card-image {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: -20px;
+  margin-bottom: 18px;
+}
+
+.ts-card-image img {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.6));
+}
+
+.ts-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ts-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 6px 0 8px;
+  color: #dfeee0;
+}
+
+.ts-card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(230,244,234,0.85);
+  margin-bottom: 18px;
+  flex: 1;
+  opacity: 0.95;
+}
+
+.ts-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ts-price {
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+}
+
+.ts-bag-btn {
+  background: transparent;
+  border: 1.5px solid white;
+  padding: 8px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ts-bag-btn img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  filter: none;
+}
+
+.ts-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+@media (max-width: 980px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ts-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ts-card {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .ts-card-image img {
+    width: 140px;
+  }
+}

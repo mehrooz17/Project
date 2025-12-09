@@ -1,0 +1,77 @@
+.footer {
+  width: 100%;
+  padding: 60px 80px 40px;
+  background: #0f160f;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: 70px;
+  position: relative;
+  font-family: "Inter", sans-serif;
+  align-items: start;
+}
+
+
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-logo img { width: 45px; }
+.footer-logo h2 { font-size: 26px; font-weight: 700; }
+.footer-desc { margin: 20px 0; line-height: 1.6; font-size: 14px; max-width: 330px; }
+.footer-social { display: flex; gap: 25px; margin-top: 20px; margin-left: 5px; }
+.footer-social span { font-size: 15px; cursor: pointer; }
+
+
+.footer-links h3 { font-size: 18px; margin-bottom: 20px; }
+.footer-links a { display: block; color: white; font-size: 14px; margin: 8px 0; text-decoration: underline; cursor: pointer; }
+
+
+.footer-right h3 { font-size: 18px; margin-bottom: 20px; }
+
+
+.email-box {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 1.5px solid white;
+  border-radius: 6px;
+  padding: 2px;
+  width: 320px;
+}
+.email-box input { flex: 1; background: transparent; border: none; padding: 10px; color: white; font-size: 14px; outline: none; }
+.email-box button { background: white; color: black; padding: 8px 14px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; }
+
+
+.footer-bottom {
+  margin-top: 12px;    
+  font-size: 13px;
+  opacity: 0.8;
+
+  text-align: left;
+}
+
+
+.footer-left { display: flex; flex-direction: column; justify-content: flex-start; }
+
+
+@media (max-width: 1100px) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+  .footer-links { order: 3; margin-top: 20px; }
+  .footer-right { order: 2; margin-top: 10px; }
+  .footer-left { order: 1; }
+
+  
+ .footer-bottom {
+  margin-top: 22px;   
+  font-size: 13px;
+  opacity: 0.8;
+  text-align: left;
+}
+}
